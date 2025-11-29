@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Llantas Biodegradables – Innovación Sustentable</title>
+
+    <meta name="description" content="Proyecto de llantas biodegradables que propone neumáticos hechos con materiales renovables y de menor impacto ambiental.">
+    <meta name="author" content="Proyecto Escolar de Innovación Sustentable">
+
+    <style>
+        :root {
+            --morado: #4A1E73;
+            --morado-oscuro: #33134f;
+            --verde: #2ECC71;
+            --verde-oscuro: #27AE60;
+            --gris-claro: #f4f4f7;
+            --texto: #222222;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: var(--gris-claro);
+            color: var(--texto);
+            scroll-behavior: smooth;
+        }
+
+        /* Barra de navegación */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(90deg, var(--morado), var(--verde));
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #ffffff;
+        }
+
+        nav .logo {
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 12px;
+            margin: 0;
+            padding: 0;
+            font-size: 14px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #ffffff;
+            padding: 6px 10px;
+            border-radius: 999px;
+            transition: background 0.2s, transform 0.1s;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-1px);
+        }
+
+        /* Encabezado / Hero */
+        header {
+            background: radial-gradient(circle at top left, var(--verde), var(--morado-oscuro));
+            color: #ffffff;
+            text-align: center;
+            padding: 60px 18px 50px;
+        }
+
+        header img.logo-img {
+            width: 190px;
+            margin-bottom: 22px;
+            border-radius: 8px;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+            font-size: 32px;
+        }
+
+        header p {
+            max-width: 700px;
+            margin: 0 auto 22px;
+            font-size: 16px;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .badge {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 13px;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 15px;
+            margin: 5px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #ffffff;
+            color: var(--morado);
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #f1f1f1;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid #ffffff;
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Contenedor general */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 25px 18px 45px;
+        }
+
+        section {
+            background: #ffffff;
+            margin-bottom: 22px;
+            padding: 22px 20px;
+            border-radius: 14px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.10);
+        }
+
+        section h2 {
+            margin-top: 0;
+            color: var(--morado);
+            border-left: 6px solid var(--verde);
+            padding-left: 10px;
+            font-size: 22px;
+        }
+
+        /* Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 26px;
+            }
+        }
+
+        .card-simple {
+            background: #fafafa;
+            border-radius: 10px;
+            padding: 14px 12px;
+            font-size: 14px;
+        }
+
+        .card-simple h3 {
+            margin-top: 0;
+            margin-bottom: 6px;
+            font-size: 16px;
+            color: var(--morado-oscuro);
+        }
+
+        /* Imagen */
+        .img-box {
+            width: 100%;
+            border-radius: 12px;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* Impacto */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .impact-item {
+            background: #fafafa;
+            border-radius: 10px;
+            padding: 14px 12px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .impact-item span {
+            display: block;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--verde-oscuro);
+        }
+
+        @media (max-width: 680px) {
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Preguntas frecuentes */
+        details {
+            background: #fafafa;
+            border-radius: 9px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--morado-oscuro);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--morado-oscuro);
+            color: #ffffff;
+            text-align: center;
+            padding: 18px 12px 12px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">BIODEGRADAABLE TIRES</div>
+        <ul>
+            <li><a href="#proyecto">Proyecto</a></li>
+            <li><a href="#materiales">Materiales</a></li>
+            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#impacto">Impacto</a></li>
+            <li><a href="#faq">FAQ</a></li>
+        </ul>
+    </nav>
+
+    <!-- HEADER -->
+    <header>
+        <img class="logo-img" src="64B9E8F4-F4B9-427F-AAFF-40B813DA1B24.jpeg" alt="Logo del proyecto">
+        <h1>Llantas Biodegradables</h1>
+        <p>
+            Proyecto de innovación sustentable que propone neumáticos hechos con materiales renovables,
+            creados para reducir la contaminación y mejorar la relación entre movilidad y medio ambiente.
+        </p>
+
+        <div class="hero-badges">
+            <div class="badge">♻ Materiales renovables</div>
+            <div class="badge">🌱 Proyecto ecológico</div>
+            <div class="badge">🚗 Movilidad sustentable</div>
+        </div>
+    </header>
+
+    <main>
+        <!-- PROYECTO -->
+        <section id="proyecto">
+            <h2>¿En qué consiste el proyecto?</h2>
+            <div class="grid-2">
+                <div>
+                    <p>
+                        Las llantas convencionales están hechas con compuestos sintéticos derivados del petróleo,
+                        los cuales tardan décadas en degradarse y representan un problema ambiental serio.
+                    </p>
+                    <p>
+                        Nuestro proyecto propone el desarrollo de <strong>llantas biodegradables</strong> utilizando
+                        materiales como látex natural, sílice ecológica y fibras vegetales provenientes de residuos orgánicos.
+                    </p>
+                    <p>
+                        Esta propuesta busca demostrar que es posible crear alternativas reales para la movilidad urbana
+                        sin comprometer la seguridad del usuario.
+                    </p>
+                </div>
+                <div>
+                    <img class="img-box" src="https://i.imgur.com/36jWmC6.jpg" alt="Llantas ecológicas">
+                </div>
+            </div>
+        </section>
+
+        <!-- MATERIALES -->
+        <section id="materiales">
+            <h2>Materiales principales</h2>
+            <div class="grid-3">
+                <div class="card-simple">
+                    <h3>🌳 Látex natural</h3>
+                    <p>
+                        Es la base elástica y renovable para sustituir parte del caucho sintético.
+                    </p>
+                </div>
+
+                <div class="card-simple">
+                    <h3>🪨 Sílice ecológica</h3>
+                    <p>
+                        Aporta resistencia, agarre y durabilidad a la llanta.
+                    </p>
+                </div>
+
+                <div class="card-simple">
+                    <h3>🌾 Fibras vegetales</h3>
+                    <p>
+                        Refuerzan la estructura usando residuos orgánicos como mango, bambú y café.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card-simple" style="margin-top: 14px;">
+                <h3>➕ Aditivos biodegradables</h3>
+                <p>
+                    Mejoran la resistencia mecánica sin impedir la degradación natural posterior.
+                </p>
+            </div>
+        </section>
+
+        <!-- PROCESO -->
+        <section id="proceso">
+            <h2>Proceso general de fabricación</h2>
+            <div class="grid-2">
+                <div>
+                    <ol>
+                        <li>Formulación del látex y aditivos.</li>
+                        <li>Incorporación de sílice y fibras vegetales.</li>
+                        <li>Moldeado del neumático.</li>
+                        <li>Vulcanización ecológica.</li>
+                        <li>Pruebas de resistencia y desgaste.</li>
+                        <li>Acabado final y diseño de banda de rodadura.</li>
+                    </ol>
+                </div>
+
+                <div class="card-simple">
+                    <h3>🔬 Enfoque académico</h3>
+                    <p>El proyecto analiza:</p>
+                    <ul>
+                        <li>Viabilidad del material biodegradable.</li>
+                        <li>Impacto ambiental reducido.</li>
+                        <li>Potencial de economía circular.</li>
+                        <li>Aplicaciones en movilidad urbana.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPACTO -->
+        <section id="impacto">
+            <h2>Impacto ambiental y beneficios</h2>
+
+            <ul>
+                <li>Disminución del uso de derivados del petróleo.</li>
+                <li>Menos residuos acumulados en tiraderos clandestinos.</li>
+                <li>Aprovechamiento de desechos vegetales.</li>
+                <li>Contribución a la movilidad sustentable.</li>
+            </ul>
+
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <span>+50%</span>
+                    Menos compuestos sintéticos usados.
+                </div>
+
+                <div class="impact-item">
+                    <span>🌍</span>
+                    Materiales biodegradables.
+                </div>
+
+                <div class="impact-item">
+                    <span>↓</span>
+                    Reducción del impacto ambiental.
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <h2>Preguntas frecuentes</h2>
+
+            <details>
+                <summary>¿Se degradan mientras se usan?</summary>
+                <p>No. La degradación ocurre al final de su vida útil bajo condiciones ambientales.</p>
+            </details>
+
+            <details>
+                <summary>¿Son tan resistentes como las convencionales?</summary>
+                <p>El proyecto es conceptual. La meta a futuro es igualar la resistencia con materiales verdes.</p>
+            </details>
+
+            <details>
+                <summary>¿Por qué usar residuos vegetales?</summary>
+                <p>Permite dar un uso útil a residuos orgánicos, reduciendo la contaminación.</p>
+            </details>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        Proyecto académico – Llantas Biodegradables · 2025  
+    </footer>
+
+</body>
+</html>
